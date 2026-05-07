@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>饗食天堂 Eatogether | 盡情享用多樣美味</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#5f5e5e",
+                      "on-surface": "#1a1c1c",
+                      "secondary-fixed-dim": "#c8c6c6",
+                      "inverse-surface": "#2f3131",
+                      "surface-tint": "#745a36",
+                      "tertiary-fixed-dim": "#c6c6c7",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#8c704a",
+                      "on-error-container": "#93000a",
+                      "surface-bright": "#f9f9f9",
+                      "surface-variant": "#e2e2e2",
+                      "inverse-on-surface": "#f0f1f1",
+                      "on-primary-fixed-variant": "#5a4221",
+                      "on-secondary": "#ffffff",
+                      "primary": "#725734",
+                      "primary-fixed": "#ffddb4",
+                      "on-tertiary-container": "#fcfcfc",
+                      "surface-container": "#eeeeee",
+                      "on-primary-container": "#fffbff",
+                      "background": "#f9f9f9",
+                      "on-primary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed": "#1a1c1c",
+                      "inverse-primary": "#e4c195",
+                      "surface-container-highest": "#e2e2e2",
+                      "surface": "#f9f9f9",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-container": "#737575",
+                      "on-secondary-fixed-variant": "#474747",
+                      "on-secondary-container": "#656464",
+                      "surface-dim": "#dadada",
+                      "on-background": "#1a1c1c",
+                      "error": "#ba1a1a",
+                      "primary-fixed-dim": "#e4c195",
+                      "surface-container-high": "#e8e8e8",
+                      "secondary-fixed": "#e4e2e1",
+                      "on-surface-variant": "#4e453c",
+                      "on-secondary-fixed": "#1b1c1c",
+                      "outline": "#80756a",
+                      "on-tertiary-fixed-variant": "#454747",
+                      "tertiary-fixed": "#e2e2e2",
+                      "outline-variant": "#d1c4b7",
+                      "tertiary": "#5b5c5c",
+                      "surface-container-low": "#f3f3f4",
+                      "secondary-container": "#e4e2e1",
+                      "on-error": "#ffffff",
+                      "on-primary-fixed": "#291800"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "section-gap": "120px",
+                      "element-gap": "32px",
+                      "stack-sm": "8px",
+                      "stack-md": "16px",
+                      "container-max": "1280px",
+                      "gutter": "24px",
+                      "margin-edge": "40px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Noto Serif TC", "serif"],
+                      "label-sm": ["Be Vietnam Pro", "sans-serif"],
+                      "label-lg": ["Be Vietnam Pro", "sans-serif"],
+                      "headline-md": ["Noto Serif TC", "serif"],
+                      "body-lg": ["Be Vietnam Pro", "sans-serif"],
+                      "body-md": ["Be Vietnam Pro", "sans-serif"],
+                      "headline-xl": ["Noto Serif TC", "serif"]
+              },
+              "fontSize": {
+                      "headline-lg": ["36px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                      "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+        }
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+        }
+        [v-cloak] { display: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm">
+    <nav class="flex justify-between items-center px-margin-edge py-4 max-w-container-max mx-auto">
+        <div class="text-headline-md font-headline-lg text-primary tracking-tight cursor-pointer" onclick="showPage('home')">饗食天堂</div>
+        <div class="hidden md:flex items-center gap-8">
+            <a id="nav-home" class="nav-link text-label-lg font-label-lg text-primary font-bold border-b-2 border-primary pb-1" href="javascript:void(0)" onclick="showPage('home')">首頁</a>
+            <a id="nav-about" class="nav-link text-label-lg font-label-lg text-on-surface-variant hover:text-primary transition-colors" href="javascript:void(0)" onclick="showPage('about')">關於我們</a>
+            <a id="nav-menu" class="nav-link text-label-lg font-label-lg text-on-surface-variant hover:text-primary transition-colors" href="javascript:void(0)" onclick="showPage('menu')">精緻料理</a>
+            <a id="nav-contact" class="nav-link text-label-lg font-label-lg text-on-surface-variant hover:text-primary transition-colors" href="javascript:void(0)" onclick="showPage('contact')">聯絡我們</a>
+        </div>
+        <a href="javascript:void(0)" onclick="showPage('contact')" class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-lg hover:bg-primary-container transition-all active:scale-95 duration-200 inline-block text-center">
+            立即預約
+        </a>
+    </nav>
+</header>
+
+<main class="min-h-screen">
+    <!-- Home Page Section -->
+    <section id="home" class="page-section active">
+        <!-- Hero Section -->
+        <section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCajIQc44XCILW_5aVWIXFaxn7VqbfstZrlJ0cO_NrEXfPe-BCOb62blBT2kvSk4ym0PfDTi4oA7NY0k6Xf9QmFDzK9DVNAf4l9jgRENk7AVGG8H32aoiYe3O46PuMQIQEMlUSu1eJ2J25H_nk2Qlhl_W2Wuj2A8BuWtgQSiB7J8cdcjZNpfgipUBLlAZcBtDje7lNd1mw4_UzG8gSKwikNk40XssP19F1tT-dH6h3a72Aaz084Atsvx9wXPQ2_JSP2JKp9pF5n4NY"/>
+                <div class="absolute inset-0 hero-gradient"></div>
+            </div>
+            <div class="relative z-10 text-center text-white px-margin-edge max-w-4xl">
+                <h1 class="font-headline-xl text-headline-xl mb-stack-md">饗以盛宴，食在天堂</h1>
+                <p class="font-body-lg text-body-lg mb-element-gap opacity-90">匯集全球時令食材，職人現場演繹美味真諦。在優雅的空間中，開啟一場味蕾的極致旅行。</p>
+                <div class="flex flex-col md:flex-row gap-stack-md justify-center">
+                    <a href="javascript:void(0)" onclick="showPage('menu')" class="bg-primary text-on-primary px-10 py-4 rounded-lg font-label-lg hover:scale-105 transition-transform inline-block text-center">探索精緻料理</a>
+                    <a href="javascript:void(0)" onclick="showPage('contact')" class="bg-white/10 backdrop-blur-md border border-white/30 text-white px-10 py-4 rounded-lg font-label-lg hover:bg-white hover:text-primary transition-all inline-block text-center">查看分店位置</a>
+                </div>
+            </div>
+        </section>
+        <!-- Welcome Section -->
+        <section class="py-section-gap px-margin-edge max-w-container-max mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-section-gap items-center">
+                <div class="space-y-stack-md">
+                    <span class="text-primary font-label-lg tracking-[0.2em] block">ABOUT EATOGETHER</span>
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface">對新鮮的堅持，對多樣的追求</h2>
+                    <p class="text-secondary font-body-md leading-loose">
+                        我們深信，美食的靈魂在於食材的新鮮度。饗食天堂嚴選來自世界各地的頂級食材，從產地到餐桌，每一道關卡都經過嚴格把關。無論是遠洋深處的肥美海鮮，還是在地農場的鮮甜蔬果，都在職人的巧手下化作驚艷味蕾的藝術品。
+                    </p>
+                    <p class="text-secondary font-body-md leading-loose">
+                        在這裡，您可以品嚐到上百道精緻料理。從和風壽司到歐式燉肉，從鮮美海鮮到夢幻甜點，多樣化的選擇滿足每一位饕客的挑剔胃口。
+                    </p>
+                </div>
+                <div class="relative">
+                    <div class="aspect-[4/5] rounded-xl overflow-hidden shadow-2xl">
+                        <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTEcmnDD2VvALwPqOLTGZe2xyjZZg6NRs5Fj8uHRLJ7Vyg-xRSViHk_e2Cg3UOQ7cB3P02rfK2dM0XlgKcanMBpFXGEBG-tU-IvFDpqXz6j7RwYLPYmgKNXQhW1HM6lspsdWoNnw1Fqk6omil2t1nNNA1FtMQBRByt1wQ1uzXtKgdhiVMNpCqclKE5evvMRS4Ohvf3hHFLqGpGOnHNUko8WQabXDeZxKjn3Z472RzP27z8R4aQBaA1Yhp34zETazRqgUxfHsktvKk"/>
+                    </div>
+                    <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-primary-fixed rounded-xl -z-10 opacity-30"></div>
+                </div>
+            </div>
+        </section>
+        <!-- Categories Section -->
+        <section class="py-section-gap bg-surface-container-low">
+            <div class="px-margin-edge max-w-container-max mx-auto">
+                <div class="text-center mb-section-gap">
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-stack-md">精選料理系列</h2>
+                    <div class="w-20 h-1 bg-primary mx-auto"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-element-gap">
+                    <!-- Japanese Category -->
+                    <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 cursor-pointer" onclick="showPage('menu')">
+                        <div class="h-80 overflow-hidden">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUhkceA26DooUqkTVYST9IAN4EFYWxiqm4TqnBklO3kwcVVMfzMMK7JPk0ufN6qNKFTFIsB3rNgCoxMA8m6BxXne2Jw2pZJTeydpuAqW-wM8alIfy3jWYY0XKtn8KmYDeZswXJ_TtXcLjvfZSc67fSAnI5Ncd-BqW00vvW_C8_1hQxdkhCNfA0fMp5uVGzc6x5r7YCnMWXe5hSeOlqWaCuzi_uqklrp6xhN6AnedK1HS7PD48sGYugxpno6-fWLU7lFRg_c95Oe3s"/>
+                        </div>
+                        <div class="p-stack-md text-center">
+                            <h3 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">和風料理</h3>
+                            <p class="text-secondary font-body-md mb-stack-md">現切生魚片與精緻握壽司，呈現食材最純粹的甘甜。</p>
+                            <span class="inline-block text-primary font-label-lg border-b border-primary-container pb-1 hover:text-primary-container transition-colors">查看菜單</span>
+                        </div>
+                    </div>
+                    <!-- Seafood Category -->
+                    <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 cursor-pointer" onclick="showPage('menu')">
+                        <div class="h-80 overflow-hidden">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLvkZDk5m8q4nqNIH6ddtb8b_EFAxOo4_dIPB9l3MW3bavjZSo_FwUBO4mW7yDOa6-ihOFoVRdGfbzh5Qu9mM4dfCXQFeaJ0LsM1bm7PiDJXKTcJmzgT434ChDV-lUdHqjhdJS_xl1nXlKOCOuKfCwhC84SuZbtqajDD4oolLGYvuzgEm37SqXIgqySB6CgghZLXtdoa6OiQtKvhoINxq8RFaOZXgogrXMnZTpyzIDgpP56K5o0E-jPqAmKwWM_9mBZxsJ93aguvs"/>
+                        </div>
+                        <div class="p-stack-md text-center">
+                            <h3 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">極鮮海鮮</h3>
+                            <p class="text-secondary font-body-md mb-stack-md">嚴選當季海味，清蒸、火烤、生食，盡享大海鮮美。</p>
+                            <span class="inline-block text-primary font-label-lg border-b border-primary-container pb-1 hover:text-primary-container transition-colors">查看菜單</span>
+                        </div>
+                    </div>
+                    <!-- Desserts Category -->
+                    <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 cursor-pointer" onclick="showPage('menu')">
+                        <div class="h-80 overflow-hidden">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAaBTZDTiy0gypkTPz9c-yK7Sb9t0RhReBnit11iXd2rytcqF-QQZVPgBeU6NLylqBQ5FEu1Ugz6MoKtJu9RSX_nud8Dh9npGvtgeMsTOS49KWFn_3SMNmiHkRiLgZEba5QV3KKA34q7E9OiudKCge3wNzpXeFbh8cD78se43T5HMskNyuq-XLUxhM3rDLhhA72DuNtVQI3iKmpZi8NxDvQd8jEKwtoap4TOQZ7mGb2c51coBsj72cV5-OLRb0dNbbLk765PM1Cwg"/>
+                        </div>
+                        <div class="p-stack-md text-center">
+                            <h3 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">繽紛甜點</h3>
+                            <p class="text-secondary font-body-md mb-stack-md">法式甜點與手作創意小點，為饗宴畫下完美句點。</p>
+                            <span class="inline-block text-primary font-label-lg border-b border-primary-container pb-1 hover:text-primary-container transition-colors">查看菜單</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Call to Action Section -->
+        <section class="py-section-gap px-margin-edge">
+            <div class="max-w-4xl mx-auto bg-primary rounded-2xl p-element-gap text-center text-on-primary shadow-2xl relative overflow-hidden">
+                <div class="relative z-10">
+                    <h2 class="font-headline-lg text-headline-lg mb-stack-md">準備好開始您的美食之旅了嗎？</h2>
+                    <p class="font-body-lg text-body-lg mb-element-gap opacity-90">提早預約，確保您的專屬美味席次。</p>
+                    <a href="javascript:void(0)" onclick="showPage('contact')" class="bg-white text-primary px-12 py-4 rounded-lg font-label-lg hover:bg-surface-bright transition-colors shadow-lg inline-block text-center">立即預約訂位</a>
+                </div>
+                <div class="absolute -top-20 -right-20 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+            </div>
+        </section>
+    </section>
+
+    <!-- About Page Section -->
+    <section id="about" class="page-section">
+        <header class="relative h-[600px] w-full overflow-hidden flex items-center justify-center">
+            <div class="absolute inset-0 z-0">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlcjAljIiGASFRfSSVJA-F_RRM3QPnnKim-qe_RXQ7IAUaUjF8xS5JISX3JpsM9gpRtEjusVrf6lNMSZvBUctSvoVp0R60bLT06DuGyzdiLwm4qxzBzWOs4Ef1YNSQ1yF2s0dbm9DAWDduw3qHETKQIeNyo3fmSwMYDrWrFCpCWtjJqHW7jtRCMmpUguLOjmlXRh171Olbji262jDkAmuOblPog5kYJH57qyotTSaO9Qxzo0aagyN82CqClUj3kXTW2Spss2bkzck"/>
+                <div class="absolute inset-0 bg-black/40"></div>
+            </div>
+            <div class="relative z-10 text-center text-white px-margin-edge">
+                <h1 class="font-headline-xl text-headline-xl mb-4">以饗宴傳遞喜悅</h1>
+                <p class="font-body-lg text-body-lg max-w-2xl mx-auto opacity-90">在饗食天堂，每一道料理都是一場關於味蕾與情感的對話。我們秉持「分享喜悅」的初衷，為您打造極致的用餐體驗。</p>
+            </div>
+        </header>
+        <section class="max-w-container-max mx-auto px-margin-edge py-section-gap">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-section-gap">
+                <div class="md:col-span-7 flex flex-col justify-center pr-8">
+                    <span class="text-primary font-label-lg tracking-widest mb-4">OUR PHILOSOPHY</span>
+                    <h2 class="font-headline-lg text-headline-lg mb-6">美食，是連接心靈的最佳橋樑</h2>
+                    <p class="font-body-md text-body-md text-secondary mb-4">
+                        饗食天堂自成立以來，始終堅持以客為尊的核心價值。我們相信，一頓豐盛的餐飲不僅僅是填飽肚子的過程，更是親友間凝聚情感、分享生活點滴的美好時光。
+                    </p>
+                    <p class="font-body-md text-body-md text-secondary">
+                        我們透過不斷創新的烹飪技術與無微不至的服務，將多元豐富的異國料理與在地鮮味融合，讓每位貴賓在穿梭於各個取餐檯之間時，都能感受到如同置身於美食殿堂般的驚喜與滿足。
+                    </p>
+                </div>
+                <div class="md:col-span-5 rounded-xl overflow-hidden shadow-2xl">
+                    <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgO1kcvkUV0pKcS7D9FNtvRrfobcrpXkf83SQE41ASrumJBmUSec0VdsAZW-y4p2IO9jbZZUGjDjdIIwS66NDwDxHf3A2qfuSTGBSHVfjVgipdQpf7TrTPdMli-bRD7UrDrli4uB7zFz8Ev56qbOhvfT3nkp5moKgMROe4WAMlVHg2blCOzdZ75NGqNe-enMUZuJ8jPBz9DBmvuNx86q2NsTCMCoexG-21bBa3oIdvP8BRlJidhGNfd7P-p_LO7i6B39PIkqxp4pI"/>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="order-2 md:order-1">
+                    <div class="relative">
+                        <img class="rounded-xl shadow-lg w-full aspect-[4/5] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtbwVSn_VjOQbALrSYA82wQhv8dW40lMbCpTnV3KGzOwkFWknL0v4-1jwCoAd9nfqM3rrYEDr-vdsbyFsGkE0PireLK7cqp8r5uzt1xftqMOc6nzv7r6rRKbxTVbkdz5n8e0doIAcfXktwO9n3F1Y0NimhILAII2S7l5PKxYwkXFi6OBsCqiJLzxZ7IGzoVFVBz2_pXcMAIYllOQAg_HCbEbm8-gafprbwpmlSl0ngTTRPH_UrdJc_r2FFHeVegZN_BrOzX0MBnF4"/>
+                        <div class="absolute -bottom-8 -right-8 bg-surface shadow-xl p-8 rounded-xl hidden md:block border-l-4 border-primary">
+                            <p class="font-headline-md text-headline-md text-primary">30+</p>
+                            <p class="font-label-sm text-label-sm text-secondary">廚藝匠心傳承</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <span class="text-primary font-label-lg tracking-widest mb-4">CHEF'S EXPERTISE</span>
+                    <h2 class="font-headline-lg text-headline-lg mb-6">匠心雕琢，傳承極致味蕾</h2>
+                    <p class="font-body-md text-body-md text-secondary mb-6 leading-loose">
+                        我們的廚師團隊由各界菁英組成，不僅精通中式熱炒、日式生鮮，更深耕西式料理與精緻甜點。每一道菜品都經過反覆研發與口味測試，力求在保留食材原味的基礎上，加入主廚的獨特詮釋。從選材到擺盤，我們將職人精神注入每一個細節。
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="border-t border-outline-variant pt-4">
+                            <h4 class="font-label-lg text-label-lg mb-2">時令之選</h4>
+                            <p class="text-secondary text-label-sm">嚴選當季在地與進口高級食材。</p>
+                        </div>
+                        <div class="border-t border-outline-variant pt-4">
+                            <h4 class="font-label-lg text-label-lg mb-2">職人精神</h4>
+                            <p class="text-secondary text-label-sm">專業分工，確保各類料理品質無虞。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Menu Page Section -->
+    <section id="menu" class="page-section">
+        <section class="relative h-[400px] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4SDpKV_daosP27HQDbf9Q9-iQTD6F_SCuRICJnjBG9Y5vWQNaGDzaoM0DwZFQvX0-46DUH3IB5jeS6DWu9Up6LPA6v047auOu1fZZWqyijnuNeI0bZ8K5DH6EVbbPQpPE7NvXunCMedLLViqi32oj_F5-nDbxUwpR2tA87-vp52I4yZ01Vc85eDulF8m5-fcfVYdRIPOI6dNxItPC6WBF3J1L27p5a90vWFa5_K0Upto88Dg-6Mpp_GZJ0P6G6rszJHdbP6txGBg"/>
+                <div class="absolute inset-0 bg-black/40"></div>
+            </div>
+            <div class="relative z-10 text-center text-white px-margin-edge">
+                <h1 class="font-headline-xl text-headline-xl mb-stack-md">饗宴時光，味蕾極致</h1>
+                <p class="font-body-lg text-body-lg max-w-2xl mx-auto opacity-90">五大主題料理區，集結全球精選食材，為您呈現最純粹的美味饗宴。</p>
+            </div>
+        </section>
+        <!-- Menu Navigation -->
+        <div class="sticky top-[72px] z-40 bg-surface-container-low/90 backdrop-blur-sm border-b border-outline-variant/30">
+            <div class="max-w-container-max mx-auto px-margin-edge overflow-x-auto">
+                <div class="flex justify-center gap-element-gap py-4 whitespace-nowrap">
+                    <a class="font-label-lg text-label-lg text-primary hover:opacity-80" href="#seafood-sec">日式與海鮮</a>
+                    <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary" href="#chinese-sec">中式料理</a>
+                    <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary" href="#western-sec">歐陸饗宴</a>
+                    <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary" href="#dessert-sec">甜點大觀</a>
+                </div>
+            </div>
+        </div>
+        <!-- Menu Content -->
+        <div class="max-w-container-max mx-auto px-margin-edge py-section-gap space-y-section-gap">
+            <!-- Section: Seafood & Japanese -->
+            <section id="seafood-sec" class="scroll-mt-32">
+                <div class="flex flex-col md:flex-row gap-element-gap items-center mb-16">
+                    <div class="w-full md:w-1/2">
+                        <img class="w-full aspect-[4/3] object-cover rounded-xl shadow-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4UmVUr9Uqx1eQ3f5PD-GPyVLKB2a0vRskelNWGoIeGM0Iqb5Bqv8rtrGJaIFkhnESGxxn2GZ4Ofm-Ye0Z-Dzjl0o98qjNuc_EgYcZi5okYUvrkpaAnw1WgWfe_Q1-AiTSBCG7Jkq62zXnilbTEb5BOSBqgYVEGMWWA6-PvoXX3qRv7VGr-GU8gLDf5tGP0j8IRtgXrRhvuyMSrMDxQeLuijJkkFzUijExaZK9OAh0-PXSYk--JMkykpWY8XOoIshqq1A9zk-cSRQ"/>
+                    </div>
+                    <div class="w-full md:w-1/2 space-y-stack-md">
+                        <span class="text-primary font-label-lg tracking-widest uppercase">Japanese & Seafood</span>
+                        <h2 class="font-headline-lg text-headline-lg">旬味日料與澎湃海鮮</h2>
+                        <p class="font-body-md text-body-md text-secondary">嚴選每日漁港直送，呈現刺身、握壽司及各式生猛海鮮的自然鮮甜。</p>
+                        <ul class="grid grid-cols-2 gap-y-stack-sm pt-4 border-t border-outline-variant">
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> 挪威鮭魚刺身</li>
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> 比目魚緣側握壽司</li>
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> 炙燒乾貝握壽司</li>
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> 鮮甜白蝦與淡菜</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <!-- Section: Chinese Cuisine -->
+            <section id="chinese-sec" class="scroll-mt-32">
+                <div class="text-center mb-16">
+                    <span class="text-primary font-label-lg tracking-widest uppercase">Chinese Specialties</span>
+                    <h2 class="font-headline-lg text-headline-lg mt-stack-sm">匠心經典中式名菜</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-element-gap">
+                    <div class="md:col-span-2 relative h-80 rounded-xl overflow-hidden group shadow-md">
+                        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYCjtByFQ3zKKvTcQMdxCxa-0cIdPyPFeloUwXwxWWIHtE0mpdEqSBYfsTPHCtvn4BiIr-5aABVN6i9_-Dtd-Olh9m1KblNc2b5T7gmxvqMM8FKAEgv5kOvNr8n0hjZVqk2g5_2DxICATJD_kK8_bw5N4-TZd-25CF6qtNrDU_ARMTNO4aw5DdmusJRlYZ9cDCAYiaV5e6XRBFKYiHIVyMrlaYjAdefSU8C-JsY2tIvpjLKCkAquCRVB_tzU5gAvkyoiy_dbICDyE"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-8">
+                            <h3 class="text-white font-headline-md text-headline-md">經典廣式掛爐烤鴨</h3>
+                            <p class="text-white/80 font-body-md">皮脆肉嫩，師傅現切，搭配特製甜麵醬。</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-center">
+                        <h4 class="font-headline-md text-headline-md text-primary mb-stack-md">主廚推薦</h4>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-end border-b border-dashed border-outline-variant pb-2">
+                                <span class="font-body-md">功夫XO醬炒海鮮</span>
+                                <span class="font-label-sm text-secondary">必嚐</span>
+                            </div>
+                            <div class="flex justify-between items-end border-b border-dashed border-outline-variant pb-2">
+                                <span class="font-body-md">蟹黃豆腐煲</span>
+                                <span class="font-label-sm text-secondary">經典</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Section: Western -->
+            <section id="western-sec" class="scroll-mt-32">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                    <div class="order-2 md:order-1 space-y-stack-md">
+                        <span class="text-primary font-label-lg tracking-widest uppercase">Western & Grill</span>
+                        <h2 class="font-headline-lg text-headline-lg">歐陸經典與現烤火烤</h2>
+                        <div class="flex gap-4 p-4 bg-white rounded-lg shadow-sm border border-outline-variant/20">
+                            <span class="material-symbols-outlined text-primary">restaurant</span>
+                            <div>
+                                <h4 class="font-bold">現切美國爐烤肋眼牛排</h4>
+                                <p class="text-sm text-secondary">低溫熟成，肉質軟嫩，搭配特製紅酒醬汁。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <img class="w-full aspect-square object-cover rounded-xl shadow-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYBqQ9qOdJvoTJOapScyoIaCsChWE7JA5YahRW63pGz2rXgS5-W9MMNnhZ8JXPZ5Bc-6_tU-js95nPanQjlZm0ZHEp3huwnpQx9L8IM7-NTwfZMyBL6chHP8YVQPzO-7j1xU6h-jW0jCZaXhtubfrkkmdF1b95KGFyR2kfUWcOCga-aRe1HtNJVmyq1Gw40u2bincu8zYu-xI5K8uSzKbQxaEZca3izm55JFc9aH5Ka8UYoq3435WTDZKCkgRtZbVjwA1nBoTlhmE"/>
+                    </div>
+                </div>
+            </section>
+            <!-- Section: Desserts -->
+            <section id="dessert-sec" class="scroll-mt-32">
+                <div class="bg-surface-container p-12 rounded-2xl relative overflow-hidden">
+                    <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-element-gap">
+                        <div class="md:col-span-1">
+                            <span class="text-primary font-label-lg tracking-widest uppercase">Dessert Paradise</span>
+                            <h2 class="font-headline-lg text-headline-lg mt-stack-sm mb-stack-md">如藝術般的甜點殿堂</h2>
+                            <p class="font-body-md text-body-md text-secondary mb-8">精選法式塔類、手作慕斯與頂級冰淇淋。</p>
+                        </div>
+                        <div class="md:col-span-2 grid grid-cols-2 gap-4">
+                            <img class="w-full h-64 object-cover rounded-lg shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGuFJAC9TBbJZoJNhxGpkrwdWIHiIRlfMzp1xB510V5M8uV_T3M5CHBnvzf52-pFrxAdv6SNVNEQ7g7C70X_AaOBHAbjqzFoZgzT4JQOPnAJTgx07Ltgrxm-tD-3rwYya5A3JxVdNsIxW4kqRECotQJ18RrKKY_3DIM09moRXPKoVNs2n-QdHRD5mjndzjRhtYjrj0pVWOjtJHfHeZjJ3cxYdDNhZSxs-4f0ec-pQEffoRmCE6ZQ2jIQHwGAyeSmC1CmqzZOIHUpY"/>
+                            <img class="w-full h-64 object-cover rounded-lg shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6QQrarVCbBEbzmqYc7fJUoQhnX5Yt7KQyVpWgVKdO4Le3NAIoDOTMtHYbfadHmoAPRoBr5ga8RRrFgRRdTPLJYRyk6UTggBY0ZpnFrBOUA2nsBffskQctxsphbVvfKvnq1f5zCd9sg2kwRArci1UwG1aUGDb7VyQbVVkSXkQI8wGg2Z2do4rBTyIdwlU6WJhi4u-0TPUqGHcntpM1c9xkF6k__p1NpWb4Ukc1QgUOFn_RwHdfnWoc4C0P6fpWLB9G9FE8Fn4pR6Q"/>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <!-- Contact Page Section -->
+    <section id="contact" class="page-section">
+        <section class="relative h-[400px] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-black/40 z-10"></div>
+            <img class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAm3SmR8uabOLfuZNTFenTsXagrziatov_gjJs8OQgdxH0W7ErCgGlSdBvnLC4sJguTz0DL2X4tl6eLFtEqaWtTPDu6UzSzALcUnyscBTI7jFzd3AtwS04NFoDlWWNiZfrQ_V5sorm61ShDbEDwVBtCZQIUEe7FuG-DrHD56hjAWYGqLJlw8PP0iCJtYQlK0W35XuzaOnV5MsCcjiWPuEadKYi_v46feP726TqPCiwOdALTjJOeA4MhbyADj9ZdQCXtKIj7mxK_tI"/>
+            <div class="relative z-20 text-center px-margin-edge">
+                <h1 class="font-headline-xl text-headline-xl text-white mb-4">聯絡我們</h1>
+                <p class="font-body-lg text-white/90 max-w-2xl mx-auto">誠摯歡迎您的到訪與回饋。無論是大型訂位需求或用餐建議，我們隨時為您服務。</p>
+            </div>
+        </section>
+        <section class="py-section-gap px-margin-edge max-w-container-max mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Inquiry Form -->
+                <div class="lg:col-span-7 bg-white p-10 rounded-xl shadow-sm border border-outline-variant">
+                    <h2 class="font-headline-lg text-headline-lg text-primary mb-8">意見回饋與大宗訂位</h2>
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="font-label-lg text-on-surface-variant block">聯絡姓名</label>
+                                <input class="w-full bg-surface-container-low border-b border-outline focus:border-primary outline-none py-3" placeholder="請輸入姓名" type="text"/>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="font-label-lg text-on-surface-variant block">聯絡電話</label>
+                                <input class="w-full bg-surface-container-low border-b border-outline focus:border-primary outline-none py-3" placeholder="09XX-XXX-XXX" type="tel"/>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="font-label-lg text-on-surface-variant block">電子郵件</label>
+                            <input class="w-full bg-surface-container-low border-b border-outline focus:border-primary outline-none py-3" placeholder="example@email.com" type="email"/>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="font-label-lg text-on-surface-variant block">需求類型</label>
+                            <select class="w-full bg-surface-container-low border-b border-outline focus:border-primary outline-none py-3 appearance-none">
+                                <option>一般用餐建議</option>
+                                <option>大型團體訂位 (20人以上)</option>
+                                <option>場地租借需求</option>
+                                <option>其他事宜</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="font-label-lg text-on-surface-variant block">訊息內容</label>
+                            <textarea class="w-full bg-surface-container-low border-b border-outline focus:border-primary outline-none py-3" placeholder="請詳細描述您的需求..." rows="4"></textarea>
+                        </div>
+                        <button class="w-full bg-primary text-on-primary font-label-lg py-4 rounded-lg hover:bg-primary-container transition-all shadow-md active:scale-[0.98]" type="button">提交訊息</button>
+                    </form>
+                </div>
+                <!-- Info Column -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div class="bg-surface-container-high p-8 rounded-xl">
+                        <div class="flex items-center gap-3 mb-6 text-primary">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">location_on</span>
+                            <h3 class="font-headline-md text-headline-md">桃園站前店</h3>
+                        </div>
+                        <ul class="space-y-4 font-body-md text-on-surface-variant">
+                            <li class="flex items-start gap-4">
+                                <span class="material-symbols-outlined text-primary">map</span>
+                                <span>330桃園市桃園區文化里中正路19號新光三越 11樓</span>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="material-symbols-outlined text-primary">call</span>
+                                <span>03-333-4567</span>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="material-symbols-outlined text-primary">schedule</span>
+                                <div>
+                                    <p>午餐 11:30–14:00</p>
+                                    <p>下午餐 14:30–16:30</p>
+                                    <p>晚餐 17:30–21:30</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Map Section -->
+        <section class="w-full h-[400px] relative bg-surface-dim">
+            <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uhG6e1XtMpKfdIz29SkDmhGA11E6FOY4UHDeUTCpepWjnvov2zuHz8wEkdVZ7RzdEEpjzF-gKHEmzXq8H0GsrTuJnL3HXC2VOazYnbu8bBShO_TpJRNWowmlheKP_ZfJXCwzTcVGy-W7HMQYIOO1Cx9FOLyDLwqvT-uE8p_kl2XKxEjfhmoeI38kjvFLrSzD-Cu7hDKS6ttRxVeuxdfYbyGVeR1vJFc0noMj0A0baPUk_finZdN6vsGlECotOzBtMhyfArZH8gTog"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+        </section>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-surface-container-highest w-full py-section-gap">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-element-gap px-margin-edge max-w-container-max mx-auto">
+        <div class="space-y-stack-md">
+            <div class="font-headline-md text-headline-md text-on-surface tracking-tight">饗食天堂</div>
+            <p class="text-secondary font-body-md">讓美味不只是味覺，更是一場感官的極致盛宴。</p>
+        </div>
+        <div class="space-y-stack-sm">
+            <h4 class="font-label-lg text-on-surface uppercase tracking-widest mb-stack-md">聯絡資訊</h4>
+            <div class="text-secondary font-body-md flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">location_on</span>桃園市桃園區中正路19號11樓</div>
+            <div class="text-secondary font-body-md flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">phone</span>02-1234-5678</div>
+        </div>
+        <div class="space-y-stack-sm">
+            <h4 class="font-label-lg text-on-surface uppercase tracking-widest mb-stack-md">跟隨我們</h4>
+            <div class="flex gap-stack-md">
+                <a class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary" href="#"><span class="material-symbols-outlined">social_leaderboard</span></a>
+                <a class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary" href="#"><span class="material-symbols-outlined">camera</span></a>
+            </div>
+            <div class="pt-stack-md">
+                <p class="text-secondary font-body-md">© 饗食天堂 Eatogether. All Rights Reserved.</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function showPage(pageId) {
+        // Hide all sections
+        document.querySelectorAll('.page-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        
+        // Show target section
+        document.getElementById(pageId).classList.add('active');
+        
+        // Update nav active state
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('text-primary', 'font-bold', 'border-b-2', 'border-primary');
+            link.classList.add('text-on-surface-variant');
+        });
+        
+        const activeLink = document.getElementById('nav-' + pageId);
+        if (activeLink) {
+            activeLink.classList.add('text-primary', 'font-bold', 'border-b-2', 'border-primary');
+            activeLink.classList.remove('text-on-surface-variant');
+        }
+        
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
